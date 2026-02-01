@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<!--
+  Customized for: 合同会社yattemi
+  Based on Template: AXIS v1.0
+-->
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SNS運用・コンテンツ制作・コンサルティングを一気通貫で支援。大手代理店や制作会社の提供する高クオリティな運用を適切な価格で。企業やブランドの「ちゃんと伝わる発信」を一緒につくります。">
+    <meta name="robots" content="index, follow">
+    
+    <title>合同会社yattemi　ホームページ</title>
+    
+    <!-- Google Fonts: Petit Formal Script, Kiwi Maru 追加 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Kiwi+Maru:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           ★ デザイン設定
+           やわらかさ・温かさを意識した配色に変更
+           ========================================= */
+        :root {
+            --bg: #faf9f7;       /* 背景色：温かみのあるオフホワイト */
+            --text: #4a4a4a;     /* 文字色：チャコールグレー（黒より柔らかく） */
+            --accent: #ff998d;   /* ロゴカラー：サーモンピンク */
+            --border: #d4d0c8;   /* 線の色：薄いベージュグレー */
+            --border-width: 1px; /* 線の太さ：細く繊細に */
+            --font-main: 'Noto Sans JP', sans-serif;
+            --font-eng: 'Inter', sans-serif;
+            --font-script: 'Petit Formal Script', cursive; /* 筆記体 */
+            --font-hand: 'Kiwi Maru', serif; /* メッセージ用 */
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-main);
+            font-weight: 400;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.8; /* 行間を広げて読みやすく */
+        }
+
+        /* ユーティリティ */
+        .u-caps { 
+            text-transform: uppercase; 
+            letter-spacing: 0.08em; 
+            font-size: 0.75rem; 
+            font-weight: 600; 
+            font-family: var(--font-eng);
+            color: #888;
+        }
+        
+        /* ローダー */
+        .loader {
+            position: fixed; inset: 0; background: var(--bg); z-index: 9999;
+            display: flex; align-items: center; justify-content: center;
+            transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+        .loader-logo { 
+            width: 120px; height: auto; /* ローディング時のロゴサイズ */
+        }
+        .loader.hide { transform: translateY(-100%); }
+
+        /* ヘッダー */
+        header {
+            min-height: 85vh;
+            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 3vw;
+            position: relative;
+        }
+        .header-top { display: flex; justify-content: space-between; align-items: flex-start; }
+        .logo-area { width: 150px; }
+        .logo-img { width: 100%; height: auto; display: block; }
+
+        .hero-title {
+            font-family: var(--font-script); /* 筆記体に変更 */
+            font-size: 11vw; /* 少し大きく調整 */
+            line-height: 0.85; /* 行間を詰める */
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            margin: 4vh 0 4vh 8vw; /* 左に余白を追加して美しく配置 */
+            color: var(--accent);
+            /* text-transform: uppercase; 削除 */
+        }
+        .hero-title span { display: block; opacity: 0; transform: translateY(50px); transition: 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .loaded .hero-title span { opacity: 1; transform: translateY(0); }
+        .hero-sub {
+            font-size: 1.1rem; 
+            margin-top: 2rem; 
+            margin-left: 8vw; /* タイトルに合わせて左マージン追加 */
+            font-weight: 500;
+        }
+
+        /* マーキーエリア */
+        .marquee-wrap {
+            overflow: hidden; white-space: nowrap; 
+            border-top: var(--border-width) solid var(--border); 
+            border-bottom: var(--border-width) solid var(--border);
+            padding: 1.2rem 0; background: #fff;
+        }
+        .marquee-content { display: inline-block; animation: marquee 40s linear infinite; }
+        .marquee-text {
+            font-family: var(--font-eng);
+            font-size: 1.5rem; font-weight: 600; color: var(--accent); 
+            /* margin-right: 2rem; 削除してテキスト内のスペースで調整 */
+            opacity: 0.8;
+        }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* グリッドレイアウト */
+        .grid-section {
+            display: grid; grid-template-columns: 25% 75%;
+            border-bottom: var(--border-width) solid var(--border);
+        }
+        .sticky-col {
+            padding: 4rem 3vw; border-right: var(--border-width) solid var(--border);
+            position: sticky; top: 0; height: 100vh; 
+            background: var(--bg); /* 背景色と同じにして透過を防ぐ */
+            display: flex; flex-direction: column; justify-content: space-between;
+            z-index: 1;
+        }
+        .content-col { padding: 0; position: relative; background: #fff; }
+
+        /* Message Text */
+        .message-box { padding: 6rem 10%; }
+        .message-lead {
+            font-family: var(--font-hand); /* Kiwi Maru に変更 */
+            font-size: 1.2rem; font-weight: 400; line-height: 2.2; 
+            margin-bottom: 3rem; white-space: pre-wrap;
+            color: #555;
+        }
+        .message-strong {
+            font-size: 1.5rem; font-weight: 500; color: var(--accent);
+            margin: 2.5rem 0; display: block;
+        }
+
+        /* Services List */
+        .service-item {
+            display: block; position: relative;
+            border-bottom: 1px solid #eee;
+            padding: 4rem 3vw; transition: background 0.4s;
+            text-decoration: none; color: inherit;
+        }
+        .service-item:hover { background: #fdf6f5; /* ほんのりピンク */ }
+        .service-header { display: flex; align-items: center; margin-bottom: 1rem; }
+        .service-num { font-family: var(--font-eng); font-weight: 600; color: var(--accent); margin-right: 1rem; }
+        .service-title { font-size: 2rem; margin: 0; font-weight: 700; line-height: 1.2; }
+        .service-desc { margin-top: 1.5rem; font-size: 1rem; color: #666; max-width: 600px; }
+
+        /* ホバー画像（あれば表示） */
+        .cursor-img {
+            position: fixed; width: 300px; height: 200px; object-fit: cover;
+            pointer-events: none; z-index: 10; opacity: 0;
+            transform: scale(0.9); transition: opacity 0.3s, transform 0.6s;
+            border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: #eee;
+        }
+        .cursor-img.active { opacity: 1; transform: scale(1); }
+
+        /* Achievements List */
+        .achieve-list {
+            padding: 4rem 3vw;
+        }
+        .achieve-item {
+            display: flex; border-bottom: 1px dashed #ddd; padding: 1rem 0;
+            font-size: 0.95rem;
+        }
+        .achieve-item:last-child { border-bottom: none; }
+        .achieve-cat { width: 30px; margin-right: 10px; color: var(--accent); } /* ⚪︎用 */
+        .achieve-text { flex: 1; }
+
+        /* Profile & Contact */
+        .profile-area { padding: 4rem 3vw; display: flex; gap: 4rem; align-items: start; }
+        .profile-img-wrap { width: 200px; flex-shrink: 0; }
+        .profile-img { width: 100%; border-radius: 50%; aspect-ratio: 1; object-fit: cover; background: #ddd; }
+        .profile-info { flex: 1; }
+        
+        .company-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+        .company-table th, .company-table td { padding: 1rem 0; text-align: left; border-bottom: 1px solid #eee; }
+        .company-table th { width: 30%; color: #888; font-weight: 500; font-size: 0.9rem; }
+
+        .contact-btn {
+            display: inline-block;
+            margin-top: 3rem;
+            padding: 1.2rem 3rem;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+        .contact-btn:hover { transform: translateY(-3px); opacity: 0.9; }
+
+        /* Footer */
+        .footer { padding: 4rem 3vw; background: #fff; color: var(--text); border-top: var(--border-width) solid var(--border); text-align: center; }
+        .footer-copy { font-size: 0.8rem; color: #aaa; margin-top: 2rem; font-family: var(--font-eng); }
+
+        /* Mobile */
+        @media (max-width: 900px) {
+            header { min-height: 60vh; padding: 1.5rem; }
+            .hero-title { 
+                font-size: 16vw; 
+                margin-top: 2rem; 
+                margin-left: 0; /* スマホではリセット */
+                margin-bottom: 2rem;
+            }
+            .hero-sub {
+                margin-left: 0; /* スマホではリセット */
+            }
+            
+            .grid-section { grid-template-columns: 1fr; }
+            .sticky-col { 
+                position: relative; height: auto; 
+                padding: 2rem 1.5rem 1rem;
+                border-right: none; border-bottom: none;
+                flex-direction: row; align-items: center; justify-content: space-between;
+            }
+            .sticky-col .u-caps:last-child { display: none; } /* スマホでは英語タイトル1つだけ表示 */
+            
+            .message-box { padding: 2rem 1.5rem; }
+            .service-item { padding: 2rem 1.5rem; }
+            .service-title { font-size: 1.5rem; }
+            
+            .profile-area { flex-direction: column; padding: 2rem 1.5rem; }
+            .profile-img-wrap { width: 120px; margin-bottom: 2rem; }
+            
+            .cursor-img { display: none; } /* スマホではホバー画像なし */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader">
+        <img src="image/logo.png" alt="yattemi" class="loader-logo">
+    </div>
+
+    <!-- ホバー用画像（なくてもエラーにならないようJS制御） -->
+    <img id="hover-reveal" class="cursor-img" src="" alt="">
+
+    <header>
+        <div class="header-top">
+            <div class="logo-area">
+                <!-- ロゴ画像：純粋な画像のみ配置（yattemiテキスト削除） -->
+                <img src="image/logo.png" alt="yattemi" class="logo-img">
+            </div>
+            <!-- Global Creative Firm 削除 -->
+        </div>
+        <h1 class="hero-title" id="hero-title">
+            <span>Create</span>
+            <span>Value</span>
+            <span>Together.</span>
+        </h1>
+        <p class="hero-sub">ちゃんと伝わる発信を、一緒につくります。</p>
+    </header>
+
+    <div class="marquee-wrap">
+        <div class="marquee-content">
+            <!-- スペース調整済み -->
+            <span class="marquee-text">CONTENT CREATION / SNS PLANNING / CONSULTING / PARTNERSHIP / CREATIVE DIRECTION / </span>
+            <span class="marquee-text">CONTENT CREATION / SNS PLANNING / CONSULTING / PARTNERSHIP / CREATIVE DIRECTION / </span>
+        </div>
+    </div>
+
+    <!-- Section 1: Message -->
+    <section class="grid-section">
+        <div class="sticky-col">
+            <span class="u-caps">01 / Message</span>
+        </div>
+        <div class="content-col">
+            <div class="message-box">
+                <div class="message-lead">はじめまして。
+
+独立して3年、法人化して3年目になります。
+これまでは、大手代理店や制作会社を通して多くの企業・自治体・ブランドのSNSマーケティングやコンテンツ制作に関わってきました。
+非営業ながら、ご縁と信頼のおかげでここまで続けてこられました。
+
+その中で感じていたのは、
+<span class="message-strong">「クライアントさまと直接向き合い、同じ方向を見ながら進んだときに、もっと良いものが生まれる」</span>
+ということでした。
+
+高いクオリティを、適正な単価で。
+そして「ただ代行する」のではなく、社内に再現性が残る支援を。
+
+⚪︎商品・サービスの魅力を コンテンツファースト で伝えたい会社さま
+⚪︎社内のSNSリテラシーを 育てながら運用したい 会社さま
+⚪︎外注ではなく パートナーとして相談できる人 を求めている会社さま
+
+そんな方々に、SNS運用・コンサルティングで伴走します。
+一緒に「ちゃんと届く発信」をしていきましょう。</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Services -->
+    <section class="grid-section">
+        <div class="sticky-col">
+            <span class="u-caps">02 / Services</span>
+        </div>
+        <div class="content-col" id="services-container">
+            <!-- JSで生成 -->
+        </div>
+    </section>
+
+    <!-- Section 3: Achievements -->
+    <section class="grid-section">
+        <div class="sticky-col">
+            <span class="u-caps">03 / Achievements</span>
+        </div>
+        <div class="content-col">
+            <div class="achieve-list">
+                <p style="margin-bottom:2rem; font-size:0.9rem; color:#888;">【これまでの取り組み】</p>
+                
+                <!-- リスト -->
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">結婚情報誌・アプリ「ゼクシィ」　編集・編集デスク</span></div>
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">女性向けWebメディア「mee tokyo」　プロデューサー兼編集長</span></div>
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">がんライフスタイル誌「HUG」　編集</span></div>
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">採用支援メディア　編集・ライティング</span></div>
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">RPAメディア　編集・ライティング</span></div>
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">国内美容ブランド　Instagram撮影ディレクション</span></div>
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">国内ラグジュアリーホテル　撮影ディレクション・LPサイトディレクション</span></div>
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">国内住宅・ハウスメーカー　Instagram取材・撮影ディレクション</span></div>
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">位置情報連動型モバイルゲーム　X企画・投稿ディレクション</span></div>
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">グローバルITプラットフォーム企業　X企画・投稿ディレクション</span></div>
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">グローバルPCメーカー　X企画・投稿ディレクション</span></div>
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">グローバル格闘ゲーム大会　X企画・投稿ディレクション</span></div>
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">村づくり・古民家ブランド　X・Instagramコンサルティング</span></div>
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">ファントークン・地域振興券　X・Instagram企画・投稿ディレクション</span></div>
+                <div class="achieve-item"><span class="achieve-cat">⚪︎</span><span class="achieve-text">国内セキュリティ会社　X企画・投稿ディレクション</span></div>
+                
+                <p style="margin-top:2rem; font-size:0.8rem; color:#aaa;">
+                    ※ 実績の一部は、契約上の理由により社名非公開としています。<br>
+                    ※ 詳細はお問い合わせ時にご説明可能です。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Profile -->
+    <section class="grid-section">
+        <div class="sticky-col" style="height: auto;">
+            <span class="u-caps">04 / Profile</span>
+        </div>
+        <div class="content-col">
+            <div class="profile-area">
+                <div class="profile-img-wrap">
+                    <!-- プロフィール画像 -->
+                    <img src="image/profile.jpg" alt="Profile" class="profile-img" onerror="this.style.backgroundColor='#eee'">
+                </div>
+                <div class="profile-info">
+                    <h3 style="margin-top:0;">合同会社yattemi</h3>
+                    <p>SNS運用・コンテンツ制作・コンサルティングを一気通貫で支援。大手代理店や制作会社の提供する高クオリティな運用を適切な価格で。</p>
+                    
+                    <table class="company-table">
+                        <tr>
+                            <th>COMPANY</th>
+                            <td>合同会社yattemi</td>
+                        </tr>
+                        <tr>
+                            <th>BUSINESS</th>
+                            <td>SNS運用 / コンテンツ制作 / コンサルティング</td>
+                        </tr>
+                        <!-- CONTACT行削除 -->
+                    </table>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <a href="mailto:naomi.oguriyama@yattemi.jp" class="contact-btn">お問い合わせはこちら</a>
+                        <p style="font-size:0.8rem; margin-top:1rem; opacity:0.6;">ご相談や詳細な資料請求については上記よりお問い合わせください。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-copy">&copy; yattemi Inc. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // サービスデータの定義
+            const services = [
+                {
+                    title: "コンテンツ制作",
+                    en: "Content Production",
+                    desc: "商品撮影やブランドイメージ撮影など、ロケハンやモデルの手配もお任せください。デザインや動画のディレクションもまとめてご依頼いただけます。",
+                    img: "" // 画像があればパスを指定
+                },
+                {
+                    title: "企画・運用代行",
+                    en: "Planning & Operation",
+                    desc: "SNS投稿案からスケジューリングまで目的に沿ってプランニングいたします。運用開始時のアカウント設計など全体ディレクションもお任せください。",
+                    img: ""
+                },
+                {
+                    title: "コンサルティング",
+                    en: "Consulting",
+                    desc: "中長期的に内製化を目指す会社さま向けに、SNSリテラシーの教育や運用に必要なスキルを身につけていただくコンサルプランもご用意しております。",
+                    img: ""
+                }
+            ];
+
+            const servicesCont = document.getElementById('services-container');
+            const hoverImg = document.getElementById('hover-reveal');
+
+            services.forEach((service, index) => {
+                const el = document.createElement('div');
+                el.className = 'service-item';
+                
+                // HTML生成
+                el.innerHTML = `
+                    <div class="service-header">
+                        <span class="service-num">0${index + 1}</span>
+                        <div class="u-caps" style="color:#aaa;">${service.en}</div>
+                    </div>
+                    <h3 class="service-title">${service.title}</h3>
+                    <p class="service-desc">${service.desc}</p>
+                `;
+
+                // 画像がある場合のみホバーエフェクト
+                if(service.img) {
+                    el.addEventListener('mouseenter', () => {
+                        hoverImg.src = service.img;
+                        hoverImg.classList.add('active');
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        hoverImg.classList.remove('active');
+                    });
+                }
+
+                servicesCont.appendChild(el);
+            });
+
+            // マウス追従ロジック（画像表示時のみ有効）
+            document.addEventListener('mousemove', (e) => {
+                const x = e.clientX + 20; 
+                const y = e.clientY + 20;
+                requestAnimationFrame(() => {
+                    hoverImg.style.left = `${x}px`;
+                    hoverImg.style.top = `${y}px`;
+                });
+            });
+
+            // オープニングアニメーション
+            setTimeout(() => {
+                document.querySelector('.loader').classList.add('hide');
+                document.body.classList.add('loaded');
+            }, 800);
+        });
+    </script>
+    <p><a href="privacy.html">プライバシーポリシー</a></p>
+</body>
+</html>
